@@ -26,7 +26,7 @@ footer.good{background:#0f3d25}footer.no{background:#4a161b}footer p{margin:4px 
 .blank{display:inline-block;min-width:80px;border-bottom:3px solid #ffb020}dialog{margin:auto auto 0;width:100%;max-width:100%;background:#1c2759;color:inherit;border:0;border-radius:24px 24px 0 0;padding:22px}dialog::backdrop{background:#000a}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.sum div{background:#141d46;border-radius:14px;padding:12px;text-align:center}.sum b{display:block;font-size:1.4rem;color:#ffb020}
 </style></head><body><main id="m"></main>
-<script src="learn-d1.js"></script><script src="learn-d2.js"></script><script src="learn-d9.js"></script><script src="learn-d4.js"></script><script src="learn-h12.js"></script><script>
+<script src="learn-d1.js"></script><script src="learn-d2.js"></script><script src="learn-d9.js"></script><script src="learn-d4.js"></script><script src="learn-h12.js"></script><script src="learn-aq.js"></script><script>
 const T=['History','DoT and the Telecom Sector','Digital India and Infrastructure','National Initiatives','Secure Mobile Usage','Consumer Protection and Cybersecurity','5G and Next Generation','Indigenous Technology','BharatNet and Rural','Research and Innovation','Reforms and Spectrum','Satellite Communications'];
 const $=s=>document.querySelector(s),m=$('#m');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -39,18 +39,23 @@ const NAME=/\b(?:[A-Z][a-z]*[A-Z][\w-]*|[A-Z]{2,}[\w-]*|[A-Z][a-z]+(?:[ -](?:of 
 const cands=f=>[...(f.match(NAME)||[]),...(f.match(NUM)||[]).map(x=>x.trim().replace(/[.,]$/,''))].filter(x=>x.length>1);
 const isN=x=>/^[*]?\d/.test(x),unit=x=>x.replace(/[\d,.–*#\s]/g,'');
 const HAND={12:1};const LV={},ALL=[];let nofact=0;
-RAW.forEach((S,di)=>{const d=di+1,lv=S.split('\n=\n').filter(x=>x.trim()).map(t=>{const cards=[],tasks=[];t.trim().split('\n').forEach(l=>{if(l[0]=='#')cards.push({h:l.slice(2),f:[]});else if(l[0]=='-')cards.at(-1).f.push(...l.slice(2).split('; ').map(x=>x[0].toUpperCase()+x.slice(1)));else if(l.includes('|'))tasks.push(l.split('|'))});return{cards,tasks}});
-const pool=[...new Set(lv.flatMap(l=>l.cards.flatMap(c=>c.f.flatMap(cands))))];ALL.push(...pool);
-const words=f=>(f.match(/[A-Za-z][A-Za-z-]{4,}/g)||[]).filter(w=>!/^(about|after|under|other|their|there|which|where|while|these|those|through|between|without|within|every|first|later|using|called)$/i.test(w));
-const wpool=[...new Set(lv.flatMap(l=>l.cards.flatMap(c=>c.f.flatMap(words))).map(w=>w.toLowerCase()))];
-const cloze=(f,h)=>{const c=cands(f);if(!c.length){const a=words(f).sort((x,y)=>y.length-x.length)[0];if(!a){nofact++;return}return{t:['C',f.replace(a,'____'),a.toLowerCase(),...mix(wpool.filter(w=>!f.toLowerCase().includes(w))).slice(0,3)],h,full:f}}const a=c.find(x=>/^\d{4}|%/.test(x))||c[0];
-let w=pool.filter(x=>x!=a&&isN(x)==isN(a)&&!f.includes(x));const same=w.filter(x=>unit(x)==unit(a));if(isN(a)&&same.length>2)w=same;if(w.length<3)w=ALL.filter(x=>x!=a&&isN(x)==isN(a)&&!f.includes(x));
-return{t:['C',f.replace(a,'____'),a,...mix(w).slice(0,3)],h,full:f}};
-LV[d]=[];if(HAND[d]){LV[d]=S.split('\n=\n').filter(x=>x.trim()).map(t=>{const steps=[];let h;t.trim().split('\n').forEach(l=>{if(l[0]=='#'){h=l.slice(2);steps.push({h,teach:[]})}else if(l[0]=='-')steps.findLast(s=>s.teach).teach.push(l.slice(2));else steps.push({t:l.split('|'),h})});return{steps,title:steps[0].h}});return}
-lv.forEach(l=>{let steps=[],n=0;l.cards.forEach(c=>{if(n&&n+c.f.length>8){LV[d].push({steps,title:steps[0].h});steps=[];n=0}n+=c.f.length;
-for(let i=0;i<c.f.length;i+=2){const pair=c.f.slice(i,i+2);steps.push({h:c.h,teach:pair});mix(pair).forEach(f=>{const q=cloze(f,c.h);if(q)steps.push(q)})}});
-l.tasks.forEach(t=>steps.push({t,h:'Final check'}));LV[d].push({steps,title:steps[0].h})})});
-const key=(d,j)=>'x'+d+(HAND[d]?'h':'')+'.'+j;
+const WD=t=>new Set((t.toLowerCase().match(/[a-z0-9]{3,}|\d+/g)||[]).filter(w=>!/^(the|and|for|with|which|what|that|from|are|its|does|this|india|page|pages|how|who)$/.test(w)));
+const share=(a,b)=>[...a].filter(w=>b.has(w)).length/(a.size||1);
+let placed=0,unplaced=0;
+RAW.forEach((S,di)=>{const d=di+1,hand=HAND[d];
+const blocks=[];S.split('\n=\n').filter(x=>x.trim()).forEach(t=>{t=t.trim();const h=t.split('\n')[0],p=blocks.at(-1);
+if(!hand&&p&&p.split('\n')[0]==h)blocks[blocks.length-1]=p+'\n'+t.slice(h.length+1);else blocks.push(t)});
+const lv=blocks.map(t=>{const steps=[],tasks=[];let h;t.trim().split('\n').forEach(l=>{if(l[0]=='#'){h=l.slice(2);steps.push({h,teach:[]})}else if(l[0]=='-')steps.findLast(s=>s.teach).teach.push(l.slice(2));else if(l.includes('|'))(hand?steps:tasks).push({t:l.split('|'),h})});return{steps,tasks,text:WD(t),pages:(t.match(/p\.\d+/g)||[]).map(x=>+x.slice(2)),title:steps[0].h}});
+const extra=[];
+if(!hand){AQ.filter(q=>q[0]==d).forEach(([_,q,o,a,ex])=>{const ans=WD(o[a]),all=WD(q+' '+o[a]),pg=(ex.match(/Pages? ([\d, ]+)/)||[,''])[1].split(/\D+/).map(Number);
+let best,bs=0;lv.forEach(l=>{const sc=share(ans,l.text)+share(all,l.text)+(l.pages.some(p=>pg.includes(p))?.3:0);if(sc>bs){bs=sc;best=l}});
+const s={t:['M',q,o[a],...o.filter((_,i)=>i!=a)],h:best&&best.title,full:ex};
+if(bs>=1.2){if(best.tasks.length<8)best.tasks.push(s);else extra.push(s);placed++}else unplaced++});
+const out=[];let hold=[];lv.forEach(l=>{hold.push(...l.steps);if(l.tasks.length){out.push({steps:[...hold,...l.tasks],title:hold[0].h});hold=[]}});
+if(hold.length&&out.length)out.at(-1).steps.push(...hold);LV[d]=out}
+else LV[d]=lv;
+LV[d].extra=extra});
+const key=(d,j)=>'x'+d+(HAND[d]?'h':'q')+'.'+j;
 function home(){let first=null;m.innerHTML='<h1>Learn</h1>'+T.map((t,i)=>{const d=i+1,n=LV[d].length+1,x=k=>50+30*Math.sin(k*1.25),got=LV[d].filter((_,k)=>done.includes(key(d,k))).length;
 const path=Array.from({length:n},(_,k)=>`${k?'L':'M'}${x(k)} ${k*96+40}`).join(' ');
 return `<div class="ban"><small>Domain ${d} · ${got}/${n-1} levels</small><b>${t}</b></div><div class="vine" style="height:${n*96}px"><svg viewBox="0 0 100 ${n*96}" preserveAspectRatio="none"><path d="${path}"/></svg>`+Array.from({length:n},(_,k)=>{const cp=k==n-1,id=cp?'c'+d:key(d,k),ok=done.includes(id);let c=ok?'done':'';if(!ok&&!first){first=id;c='next'}
@@ -59,7 +64,7 @@ m.querySelectorAll('.node').forEach(b=>b.onclick=()=>sheet(+b.dataset.d,+b.datas
 function sheet(d,j){const l=LV[d][j],g=$('dialog');g.innerHTML=`<div class="tag">Domain ${d}</div><h3>${l?'Level '+(j+1)+': '+inl(l.title):'Crown checkpoint'}</h3><p>${l?l.steps.filter(s=>s.t).length+' questions':'15 questions, 80% to win the crown'}</p><button class="go">Start</button><button class="go" style="background:none;color:#9ba7d8">Not now</button>`;
 const [a,b]=g.querySelectorAll('button');a.onclick=()=>lesson(d,j);b.onclick=()=>g.close();g.showModal()}
 function lesson(d,j){const cp=j==LV[d].length,id=cp?'c'+d:key(d,j);
-const queue=cp?mix(LV[d].flatMap(l=>l.steps).filter(s=>s.t)).slice(0,15):[...LV[d][j].steps,...mix(LV[d].slice(0,j).flatMap(l=>l.steps).filter(s=>s.t)).slice(0,2).map(s=>({...s,h:'Quick review'}))];
+const queue=cp?mix([...LV[d].flatMap(l=>l.steps).filter(s=>s.t),...LV[d].extra]).slice(0,15):[...LV[d][j].steps,...mix(LV[d].slice(0,j).flatMap(l=>l.steps).filter(s=>s.t)).slice(0,2).map(s=>({...s,h:'Quick review'}))];
 let i=0,right=0,wrong=0,run=0;const t0=Date.now();
 function show(){if(i>=queue.length)return finish();const s=queue[i];
 m.innerHTML=`<div class="top"><button aria-label="Close">✕</button><div class="track"><i style="width:${i/queue.length*100}%"></i></div><span class="stk">${run>1?'🔥'+run:''}</span></div><div class="tag">${inl(s.h)}</div><div id="b"></div><footer><button class="go">Check</button></footer>`;
