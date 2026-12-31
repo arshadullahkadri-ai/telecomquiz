@@ -73,6 +73,7 @@ N|NavIC is a global system covering the whole Earth
 - Under the Telecommunications Act, 2023, spectrum for these services is assigned administratively, not by auction.
 - IN-SPACe, under the Department of Space, is the single-window autonomous agency that promotes and authorises private space activity.
 M|A firm wants to offer satellite broadband to users. Which licence does DoT issue for this?|GMPCS|ILD|IP-I|VNO
+M|IN-SPACe, the single-window agency for private space activity, works under which department?|Department of Space|Department of Telecommunications|Department of Posts|Ministry of Home Affairs
 M|A private start-up wants authorisation to launch a space activity. It should approach|IN-SPACe|TRAI|TDSAT|TEC
 N|Under the 2023 Act, satellite service spectrum must be auctioned
 # The future: NTN (p.57)
