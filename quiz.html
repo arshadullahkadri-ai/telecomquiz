@@ -19005,8 +19005,33 @@ const sync=()=>{const t=document.getElementById('tmr'),b=document.getElementById
 const oldTimer=updateTimerUI;updateTimerUI=()=>{oldTimer();sync()};
 const oldRender=render;render=function(){oldRender();sync();
  if(G&&G.done&&wrongIds().length)document.getElementById('app').insertAdjacentHTML('afterbegin',big('🔁','Retry mistakes',wrongIds().length+' to fix',"startMistakeDrill('mistakes')"));
- const fb=document.querySelector('.fb');if(G&&!G.done&&fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ const fb=document.querySelector('.fb');};
 render();
+</script>
+<style>
+@media(min-height:480px){
+body.play{height:100dvh;overflow:hidden;padding:0;margin:0}
+body.play .w{height:100dvh;display:flex;flex-direction:column;padding:10px 12px;margin:0 auto}
+body.play #app{display:flex;flex-direction:column;flex:1;min-height:0}
+body.play .gt{flex:none}
+body.play .tmr{flex:none;margin:4px 0}body.play .tmr b{width:46px;height:46px;font-size:.85rem}
+body.play .card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:12px;margin:4px 0 0}
+body.play .tags{display:none}
+body.play .q{font-size:1.06rem;line-height:1.35;margin:0 0 10px;flex:none}
+body.play .opt{padding:9px 10px;margin:0 0 7px;font-size:.95rem;line-height:1.3;min-height:0}
+body.play .card>div:not(.fb){flex:none}
+body.play .fb{flex:0 1 auto;min-height:0;overflow:auto;margin:2px 0 8px;padding:10px 12px;font-size:.88rem;line-height:1.35}
+body.play .fb p{margin:4px 0 0}
+body.play #nx{flex:none;margin:auto 0 0}
+}
+</style>
+<script>
+function fit(){const on=!!(G&&!G.done&&document.querySelector('.q'));document.body.classList.toggle('play',on);if(!on||innerHeight<480)return;
+const c=document.querySelector('.card'),fb=c.querySelector('.fb'),els=[...c.children].filter(e=>e.id!=='nx');
+const over=()=>c.scrollHeight>c.clientHeight+1||(fb&&fb.scrollHeight>fb.clientHeight+1);
+for(let z=1;z>=.74;z-=.04){els.forEach(e=>e.style.zoom=z);if(!over())break}}
+const beforeFit=render;render=function(){beforeFit();fit()};
+addEventListener('resize',fit);render();
 </script>
 </body>
 </html>
