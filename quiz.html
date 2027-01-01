@@ -23,7 +23,7 @@
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{color-scheme:dark light;zoom:0.75}
+html{color-scheme:dark light}
 body{
   margin:0;
   font:15.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -18998,7 +18998,9 @@ viewPlay=function(){
  +big('🧩','Practise','Choose domains, length, timer',"goView('practise')")
  +big('📚','Special Focus','Full-booklet tests',"goView('special')")
  +big('🔁','Review',r+' mistakes · '+f+' flagged',"setTab('mistakes')")
- +big('📊','My results','Readiness, mock history, backup',"setTab('progress')")};
+};
+if(location.search.includes('progress')){TAB='progress';viewProgress=oldProg;viewPlay=oldProg;goHome=()=>{TAB='progress';render()}}
+addEventListener('storage',e=>{if(e.key==='tq_exam_arena_v1'&&!(G&&!G.done))location.reload()});
 const sync=()=>{const t=document.getElementById('tmr'),b=document.getElementById('tbar');if(t&&b)t.style.setProperty('--p',parseFloat(b.style.width))};
 const oldTimer=updateTimerUI;updateTimerUI=()=>{oldTimer();sync()};
 const oldRender=render;render=function(){oldRender();sync();

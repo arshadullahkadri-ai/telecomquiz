@@ -32,9 +32,9 @@ nav a span{display:block;font-size:1.25rem}nav a.on{color:#ffb020;font-weight:70
 <section id="reader" hidden><div class="bar"><a href="#home">‹ Back</a><b id="title"></b></div><div id="pages"></div></section>
 <iframe id="learn" data-src="learn.html" title="Learn" hidden></iframe>
 <iframe id="quiz" data-src="quiz.html" title="Quiz" hidden></iframe>
-<section id="profile" hidden></section>
+<iframe id="progress" title="Progress" hidden></iframe>
 </main>
-<nav><a href="#home"><span>🏠</span>Home</a><a href="#learn"><span>📖</span>Learn</a><a href="#quiz"><span>⏱️</span>Quiz</a><a href="#profile"><span>👤</span>Profile</a></nav>
+<nav><a href="#home"><span>🏠</span>Home</a><a href="#learn"><span>📖</span>Learn</a><a href="#quiz"><span>⏱️</span>Quiz</a><a href="#progress"><span>📊</span>Progress</a></nav>
 <script>
 const D=[['History of Telecommunications and Its Evolution',5,9],['General Awareness about DoT and the Telecom Sector',10,15],['Digital India and Telecom Infrastructure',16,20],['Important National Initiatives and Achievements',21,23],['Secure Usage of Mobile Devices and Mobile Applications',24,27],['Consumer Protection and Cybersecurity',28,34],['5G and Next-Generation Telecommunications',35,38],['Indigenous Technology and Manufacturing',39,42],['BharatNet and Rural Connectivity',43,46],['Research, Innovation and Emerging Technologies',47,49],['Telecom Reforms and Spectrum Management',50,54],['Satellite Communications and Connectivity',55,57],['Appendix A: Important Numbers and Portals',58,58],['Appendix B: Abbreviations at a Glance',59,61]];
 const $=id=>document.getElementById(id);
@@ -47,14 +47,11 @@ function home(){$('list').innerHTML=D.map((d,i)=>`<a class="row" href="#d${i}"><
 let timers=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const p=+e.target.dataset.p;clearTimeout(timers.get(p));if(e.isIntersecting)timers.set(p,setTimeout(()=>{seen.add(p);set('tqhub_seen',[...seen])},3000))}),{threshold:.3});
 function read(i){const d=D[i];$('title').textContent=i<12?'Domain '+label(i):'Appendix '+label(i);let h='';for(let p=d[1];p<=d[2];p++)h+=`<div><img data-p="${p}" src="p-${String(p).padStart(2,'0')}.jpg" width="992" height="1403" alt="Booklet page ${p}"></div>`;$('pages').innerHTML=h;$('pages').querySelectorAll('img').forEach(m=>{io.observe(m);m.onclick=()=>m.classList.toggle('zoom')});$('reader').scrollTop=0}
-function profile(){const a=get('tq_exam_arena_v1',{}),n=get('tq2',{});const c=(v,t)=>`<div><b>${v}</b>${t}</div>`;
-$('profile').innerHTML=`<h1>Profile</h1><input id="nm" placeholder="Your name" aria-label="Your name"><h2>Booklet</h2><div class="stats">${c(D.reduce((s,d)=>s+done(d),0)+' / 57','pages viewed')}${c(D.slice(0,12).filter(d=>done(d)==d[2]-d[1]+1).length+' / 12','domains completed')}</div><h2>Quiz</h2><div class="stats">${c(Object.keys(a.stats||{}).length,'questions tried')}${c((a.mocks||[]).length,'mock tests')}${c(a.bestMock||0,'best mock score')}${c((a.flags||[]).length,'flagged')}</div><h2>Learn</h2><div class="stats">${c(n.length,'lessons completed')}</div>`;
-$('nm').value=get('tqhub_name','');$('nm').oninput=e=>set('tqhub_name',e.target.value)}
-function route(){const h=location.hash.slice(1)||'home',m=h.match(/^d(\d+)$/),v=m&&D[m[1]]?'reader':['learn','quiz','profile'].includes(h)?h:'home';
+function route(){const h=location.hash.slice(1)||'home',m=h.match(/^d(\d+)$/),v=m&&D[m[1]]?'reader':['learn','quiz','progress'].includes(h)?h:'home';
 io.disconnect();timers.forEach(clearTimeout);
-['home','reader','learn','quiz','profile'].forEach(id=>$(id).hidden=id!==v);
+['home','reader','learn','quiz','progress'].forEach(id=>$(id).hidden=id!==v);
 const f=$(v);if(f.dataset.src&&!f.src)f.src=f.dataset.src;
-if(v=='home')home();if(v=='reader')read(+m[1]);if(v=='profile')profile();
+if(v=='home')home();if(v=='reader')read(+m[1]);if(v=='progress')f.src='quiz.html?progress';
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+(v=='reader'?'home':v)))}
 addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
