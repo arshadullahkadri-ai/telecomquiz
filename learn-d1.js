@@ -64,7 +64,7 @@ M|India's first STD facility linked|Lucknow and Kanpur|Delhi and Mumbai|Kolkata 
 P|STD=Long distance in India;ISD=International calls;Landline=Fixed physical network
 =
 # Landlines, STD and ISD (p.6)
-- R E M E M B E R Since January 2021, calls from a landline to a mobile number must be prefixed with 0.
+- Since January 2021, calls from a landline to a mobile number must be prefixed with 0.
 - If you forget, you hear an announcement asking you to dial again.
 F|From a landline, dial ___ before a mobile number|0|91|1|00
 =
@@ -93,7 +93,7 @@ F|DoT was created by a split in ___|1985|1984|2000|1997
 - VSNL was later acquired by the Tata Group in 2002.
 - Private companies entered mobile telephony in stages.
 - The government invited private bids for cellular mobile service in the four metros (Delhi, Mumbai, Kolkata and Chennai) in 1992, and the licences, two per city, were issued in November 1994.
-- A M O M E N T I N H I S T O R Y On 31 July 1995, India's first commercial mobile phone call was made.
+- On 31 July 1995, India's first commercial mobile phone call was made.
 - Jyoti Basu, then Chief Minister of West Bengal, called Sukh Ram, the Union Minister of Communications, from Kolkata to New Delhi.
 M|Who made India's first mobile call?|Jyoti Basu|Sukh Ram|Sam Pitroda|Ratan Tata
 F|Cellular licences per metro in 1994: ___|Two|One|Three|Four
@@ -171,7 +171,7 @@ F|IMT-2000 target for moving users: ___|384 kbps|2 Mbps|171 kbps|1 Gbps
 - The main 4G technology is LTE (Long Term Evolution).
 - Its defining feature is a fully IP-based, packet-switched core: even voice travels as data packets, using VoLTE.
 - You will read more about 4G and 5G in Domain 7.
-- S P E E D L A D D E R From slowest to fastest typical peak speed: GPRS → HSPA → LTE → 5G.
+- From slowest to fastest typical peak speed: GPRS → HSPA → LTE → 5G.
 M|The main 4G technology is|LTE|HSPA|GSM|EDGE
 O|Slowest to fastest|GPRS;HSPA;LTE;5G
 =
@@ -188,7 +188,7 @@ P|HLR=Permanent subscriber record;VLR=Temporary visitor data;MSC=Routes calls
 - Analog signals copy the shape of a sound wave, and noise piles up along the way.
 - Digital communication turns information into numbers (bits), so it can be represented, processed, compressed and protected efficiently.
 - That is why every modern network, from 2G onwards, is digital.
-- K EY TERMS Telegraph Early electric system that sent coded messages along wires Telephone Facility that connects calls between subscribers exchange STD / ISD Subscriber Trunk Dialling / International Subscriber Dialling PCO Public Call Office, the public phone booths of the 1980s and 90s GSM Global System for Mobile Communications, the main 2G standard SMS / MMS Short Message Service / Multimedia Messaging Service LTE Long Term Evolution, the main 4G technology HLR / VLR Home and Visitor Location Registers in a mobile network Q UICK REVISION
+- Telegraph Early electric system that sent coded messages along wires Telephone Facility that connects calls between subscribers exchange STD / ISD Subscriber Trunk Dialling / International Subscriber Dialling PCO Public Call Office, the public phone booths of the 1980s and 90s GSM Global System for Mobile Communications, the main 2G standard SMS / MMS Short Message Service / Multimedia Messaging Service LTE Long Term Evolution, the main 4G technology HLR / VLR Home and Visitor Location Registers in a mobile network Q UICK REVISION
 - India's telegraph began in 1850 (Kolkata to Diamond Harbour); the telegram ended in 2013.
 - Bell's telephone: 1876.
 N|Noise is why digital signals copy the shape of sound waves
@@ -209,7 +209,7 @@ F|India joined the ITU in ___|1869|1885|1947|1895
 - First mobile call: 31 July 1995, Writers' Building, Kolkata to Sanchar Bhawan, New Delhi.
 - Internet by VSNL: 15 August 1995.
 - 1G analog voice; 2G digital voice and SMS; 3G mobile internet; 4G all-IP broadband; 5G from 1 October 2022.
-- T H I N K A B O U T I T Ask an elder in your family how they made a long-distance call in the 1980s.
+-
 =
 # Why digital won (p.9)
 - Compare it with a video call today.

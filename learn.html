@@ -26,7 +26,7 @@ footer.good{background:#0f3d25}footer.no{background:#4a161b}footer p{margin:4px 
 .blank{display:inline-block;min-width:80px;border-bottom:3px solid #ffb020}dialog{margin:auto auto 0;width:100%;max-width:100%;background:#1c2759;color:inherit;border:0;border-radius:24px 24px 0 0;padding:22px}dialog::backdrop{background:#000a}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.sum div{background:#141d46;border-radius:14px;padding:12px;text-align:center}.sum b{display:block;font-size:1.4rem;color:#ffb020}
 </style></head><body><main id="m"></main>
-<script src="learn-d1.js"></script><script src="learn-d2.js"></script><script src="learn-d9.js"></script><script src="learn-d4.js"></script><script src="learn-h12.js"></script><script src="learn-aq.js"></script><script>
+<script src="learn-d1.js"></script><script src="learn-d2.js"></script><script src="learn-d9.js"></script><script src="learn-d4.js"></script><script src="learn-h12.js"></script><script src="learn-aq.js"></script><script src="learn-h1.js"></script><script>
 const T=['History','DoT and the Telecom Sector','Digital India and Infrastructure','National Initiatives','Secure Mobile Usage','Consumer Protection and Cybersecurity','5G and Next Generation','Indigenous Technology','BharatNet and Rural','Research and Innovation','Reforms and Spectrum','Satellite Communications'];
 const $=s=>document.querySelector(s),m=$('#m');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -43,11 +43,13 @@ const WD=t=>new Set((t.toLowerCase().match(/[a-z0-9]{3,}|\d+/g)||[]).filter(w=>!
 const share=(a,b)=>[...a].filter(w=>b.has(w)).length/(a.size||1);
 let placed=0,unplaced=0;
 RAW.forEach((S,di)=>{const d=di+1,hand=HAND[d];
-const blocks=[];S.split('\n=\n').filter(x=>x.trim()).forEach(t=>{t=t.trim();const h=t.split('\n')[0],p=blocks.at(-1);
+const blocks=[];if(HQT[d])S=S.split('\n').filter(l=>!/^[MFYNPO]\|/.test(l)).join('\n');S.split('\n=\n').filter(x=>x.trim()).forEach(t=>{t=t.trim();const h=t.split('\n')[0],p=blocks.at(-1);
 if(!hand&&p&&p.split('\n')[0]==h)blocks[blocks.length-1]=p+'\n'+t.slice(h.length+1);else blocks.push(t)});
 const lv=blocks.map(t=>{const steps=[],tasks=[];let h;t.trim().split('\n').forEach(l=>{if(l[0]=='#'){h=l.slice(2);steps.push({h,teach:[]})}else if(l[0]=='-')steps.findLast(s=>s.teach).teach.push(l.slice(2));else if(l.includes('|'))(hand?steps:tasks).push({t:l.split('|'),h})});return{steps,tasks,text:WD(t),pages:(t.match(/p\.\d+/g)||[]).map(x=>+x.slice(2)),title:steps[0].h}});
 const extra=[];
-if(!hand){AQ.filter(q=>q[0]==d).forEach(([_,q,o,a,ex])=>{const ans=WD(o[a]),all=WD(q+' '+o[a]),pg=(ex.match(/Pages? ([\d, ]+)/)||[,''])[1].split(/\D+/).map(Number);
+if(HQT[d])HQT[d].trim().split('\n').forEach(r=>{let [i,...t]=r.split('|');if(t[0]=='P'&&t.length>2)t=['P',t.slice(1).join('|')];lv[i].tasks.push({t,h:lv[i].title})});
+if(HQT[d])lv.forEach(l=>l.tasks.filter(s=>!s.h).forEach(s=>s.h=l.title));
+if(!hand){AQ.filter(q=>q[0]==d&&!HQT[d]).forEach(([_,q,o,a,ex])=>{const ans=WD(o[a]),all=WD(q+' '+o[a]),pg=(ex.match(/Pages? ([\d, ]+)/)||[,''])[1].split(/\D+/).map(Number);
 let best,bs=0;lv.forEach(l=>{const sc=share(ans,l.text)+share(all,l.text)+(l.pages.some(p=>pg.includes(p))?.3:0);if(sc>bs){bs=sc;best=l}});
 const s={t:['M',q,o[a],...o.filter((_,i)=>i!=a)],h:best&&best.title,full:ex};
 if(bs>=1.2){if(best.tasks.length<8)best.tasks.push(s);else extra.push(s);placed++}else unplaced++});
@@ -55,7 +57,7 @@ const out=[];let hold=[];lv.forEach(l=>{hold.push(...l.steps);if(l.tasks.length)
 if(hold.length&&out.length)out.at(-1).steps.push(...hold);LV[d]=out}
 else LV[d]=lv;
 LV[d].extra=extra});
-const key=(d,j)=>'x'+d+(HAND[d]?'h':'q')+'.'+j;
+const key=(d,j)=>'x'+d+(HAND[d]?'h':HQT[d]?'w':'q')+'.'+j;
 function home(){let first=null;m.innerHTML='<h1>Learn</h1>'+T.map((t,i)=>{const d=i+1,n=LV[d].length+1,x=k=>50+30*Math.sin(k*1.25),got=LV[d].filter((_,k)=>done.includes(key(d,k))).length;
 const path=Array.from({length:n},(_,k)=>`${k?'L':'M'}${x(k)} ${k*96+40}`).join(' ');
 return `<div class="ban"><small>Domain ${d} · ${got}/${n-1} levels</small><b>${t}</b></div><div class="vine" style="height:${n*96}px"><svg viewBox="0 0 100 ${n*96}" preserveAspectRatio="none"><path d="${path}"/></svg>`+Array.from({length:n},(_,k)=>{const cp=k==n-1,id=cp?'c'+d:key(d,k),ok=done.includes(id);let c=ok?'done':'';if(!ok&&!first){first=id;c='next'}
